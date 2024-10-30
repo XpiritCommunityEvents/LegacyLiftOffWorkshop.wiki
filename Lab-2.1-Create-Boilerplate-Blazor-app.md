@@ -1,4 +1,8 @@
+## Objectives
+
 First, scaffold a new Blazor application. Later in the labs, we want to leverage the automatic interactivity mode that allows us to seamlessly switch between Server or Client side rendering. Therefore, we use the `blazor` template with the `auto` interactivity mode.
+
+## Steps
 
 - In the Terminal in your Codespace, type:
 

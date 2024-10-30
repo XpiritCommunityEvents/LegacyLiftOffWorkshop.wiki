@@ -40,7 +40,7 @@ On the right side of the web page, set some defaults:
 
 - Model: choose `gpt-4o`
 - Max tokens: `4096` - this is the maximum value for this model
-- Temperature: `0` - this will make the model produce more deterministic responses, which is desirable in code generation situations
+- Temperature: `0.1` - this will make the model produce more deterministic responses, which is desirable in code generation situations
 
 ### :speech_balloon: Validation
 
