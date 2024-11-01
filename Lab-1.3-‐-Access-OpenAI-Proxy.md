@@ -18,7 +18,7 @@ A "VSLive Event Registration" page will appear that looks like this:
 - Next, scroll down to the Registration Details section for your API Key and Endpoint
 - Copy your API Key to the clipboard
 
-~[OpenAI proxy registration details](./images/openai-registration-details.png)
+![OpenAI proxy registration details](./images/openai-registration-details.png)
 
 > In case you forget or loose your API Key, just revisit this page.
 
