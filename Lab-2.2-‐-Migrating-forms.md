@@ -51,7 +51,7 @@ When you double click one of the rows in the table, you will see the text fields
 
 Here we take the exact same approach, we copy all the Windows Forms code we find in the `BillHistory.cs` file of the source application and we paste it in the user prompt in our AI Playground. Since we already set the parameters and the system prompt, the only thing we need to do is after pasting is to hit enter and wait for the result.
 
-Copy the results into a new file called `BillHistry.razor` and put it in the Server project in the `Components` folder.
+Copy the results into a new file called `BillHistory.razor` and put it in the Server project in the `Components` folder.
 
 We need to do the similar fixup of the code after generation. You add the `@inject Project_HMS.DataAccess Da` after the page directive, so we can use the `DataAccess` class. Next we add the `@using System.Data` directive so we can use the types for data access. See if you can add some css classes to the generated buttons so they look nice.
 

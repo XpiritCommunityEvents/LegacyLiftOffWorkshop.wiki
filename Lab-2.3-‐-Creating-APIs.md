@@ -122,7 +122,7 @@ builder.Services.AddScoped(http => new HttpClient
 });
 ```
 
-This code retrieves the base URI of the appliction from the configuration context. This configuration needs to be provided. For this we change the `appsettings.json` file to contain the extra line with the `BaseUrl` configuration. This looks as follows:
+This code retrieves the base URI of the application from the configuration context. This configuration needs to be provided. For this we change the `appsettings.json` file to contain the extra line with the `BaseUrl` configuration. This looks as follows:
 
 ``` json
 {
@@ -143,6 +143,6 @@ Now compile the application and navigate tot the `addroom` Blazor component as w
 
 For all the subsequent razor pages, do exactly the same. Prompt Copilot to make the changes to use the API controllers. If there is a page that requires more than one controller, provide the additional references to the other controllers where the data is to be retrieved from.
 
-# Conclusion
+## Conclusion
 
-We now used **OpenAI** to first generate our controller classes and then used **Copilot** to make the code changes we need to use the API. We now have our application using a multi-tier architecture, where the UI is generated on the server, to retrieve data or modify data we use an API that is hosted on the server and we now have a web application that uses less resources than using a Citrix server or Azure virtual Desktop to host our Windows Forms application. Giving us scalabillty and much cheaper hosting then we had in the past.
+We now used **OpenAI** to first generate our controller classes and then used **Copilot** to make the code changes we need to use the API. We now have our application using a multi-tier architecture, where the UI is generated on the server, to retrieve data or modify data we use an API that is hosted on the server and we now have a web application that uses less resources than using a Citrix server or Azure virtual Screens to host our Windows Screens application. Giving us scalabillty and much cheaper hosting then we had in the past.
