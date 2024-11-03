@@ -40,15 +40,16 @@ The user prompt will contain an email conversation that we can get from the clip
 
 In order to select the correct food package, we need to first query the database what food packages are available and then have the LLM decide which food package fits best for this customer request. To create such a function, you can create a C# function that will be called by Semantic Kernel automatically. We start by creating a class with a primary constructor, that will get the required parameters injected using dependency injection.
 The class looks as follows:
+
 ```c#
  public class HotelPlugin(DataAccess.DataAccess Da, IConfiguration configuration)
  {
      private DataAccess.DataAccess Da { get; } = Da;
      private IConfiguration configuration { get; } = configuration;
-
  }
  ```
-Next we are adding our plugins that can get the data from the database to provide the correct values for the Foodpackage and the room type.
+
+Next we are adding our plugins that can get the data from the database to provide the correct values for the food package and the room type.
 
 We start with the Foodpackage selection. For this we create a fuction that will select the data from the database that contains all available food packages and we are using the LLM model to make a selection out of that list, based on wha tit knows about the customer from the email conversation pasted from the clipboard.
 
@@ -88,11 +89,11 @@ The function looks as follows:
 
 We can do the same for selecting the correct room type, based on what we know from the customer. For this we can create a plugin that takes the details and from there determines what the best hotel room would be for them.
 
-This function works more or less the same, it retrieves room type information from the database and it takes the input with details about the customer. Based on this it returns the best match room ID that is available.
+This function works more or less the same: it retrieves room type information from the database and it takes the input with details about the customer. Based on this it returns the best match room ID that is available.
 
 ```c#
   [KernelFunction,
-Description("returns the room  ID, of an available room based on the details we know about the customer")]
+Description("returns the room  ID of an available room based on the details we know about the customer")]
  [return: Description("The room ID")]
  public async Task<int> SelectRoomPreference([Description("The details about what we know about the customer that would influence the selection of a room type")] string customerdetails)
  {
@@ -125,9 +126,10 @@ Description("returns the room  ID, of an available room based on the details we 
  }
 ```
 
-Now both functions make use of a method called GetResultFromLLM and we pass it in the details where the model can make its selection and return the selected option. This function will set up a chat history that includes a system prompt and the user prompt. 
+Now both functions make use of a method called GetResultFromLLM and we pass it in the details where the model can make its selection and return the selected option. This function will set up a chat history that includes a system prompt and the user prompt.
 
 This function looks as follows:
+
 ```c#
 private async Task<ChatMessageContent> GetResultFromLLM(string userPrompt, string systemPrompt)
 {
@@ -151,18 +153,23 @@ private async Task<ChatMessageContent> GetResultFromLLM(string userPrompt, strin
     return result;
 }
 ```
-Now that we have the functions available to get the data from the database, next we need to use Semantic Kernel to retrieve the data from an email thread the hotel has had with the customer.
-### Create a class that handles the AI interaction
-We want to call a method that gets the data from the clipboard and then uses semantic kernel to get the data back so we can bind this in the UI. 
-We create a new class for this that takes care of all the AI interaction and settign up the Semantic kernel in such a way that it will invoke the functions we just created. the class contains the system prompt that we will use in the function call to map the data.
 
-create a new class that looks as follows:
+Now that we have the functions available to get the data from the database, next we need to use Semantic Kernel to retrieve the data from an email thread the hotel has had with the customer.
+
+### Create a class that handles the AI interaction
+
+We want to call a method that gets the data from the clipboard and then uses semantic kernel to get the data back so we can bind this in the UI.
+
+We create a new class for this that takes care of all the AI interaction and setting up the Semantic Kernel in such a way that it will invoke the functions we just created. the class contains the system prompt that we will use in the function call to map the data.
+
+Create a new class that looks as follows:
+
 ```c#
     public static class Reservations
     {
         static string systemPrompt =
         """
-        You are an AI assitant that takes customer emails and convert it to a json string that contains the datapoints you find in the email. The json structure looks as follows:
+        You are an AI assitant that takes customer emails and converts it to a json string that contains the datapoints you find in the email. The json structure looks as follows:
         {
             "checkInDate": "Check in Date in dd-MM-yyyy format",
             "checkOutDate": "Check out date in dd-MM-yyyy format",
@@ -172,7 +179,7 @@ create a new class that looks as follows:
             "Address": "Customer address",
             "PhoneNumber": "Customer phone number, prefered cell phone if available",
             "Total": "total cost of the booking in USD",
-            "AdvancePayment": "Advanced payment made at time of booking in USD",
+            "AdvancePayment": "Advance payment made at time of booking in USD",
             "Remaining": "Remaining payment to be done at checkin in USD"
         }
         You only return the json string, no markdown or other markup!
@@ -185,6 +192,7 @@ In the prompt you see that we instruct the LLM to retieve the data from any conv
 Now we add a function that we call `GetFieldMappingFromClipboard` that takes in the clipboard text and the configuration system that we get from dependency injection. we need th configuration system so we can retrieve the values for the `Model`, the `EndPoint` and the `ApiKey`
 
 The function looks as follows:
+
 ```c#
  public static async Task<PasteResult> GetFieldMappingFromClipboard(string clipboardText,  IConfiguration configuration)
  {
@@ -224,9 +232,9 @@ The function looks as follows:
  }
  ```
 
-You see in the configuration of the kernel, we pass in the same settigns as we used in the AI playground.
+You see in the configuration of the kernel, we pass in the same settings as we used in the AI playground.
 
-Now the thing with these models is that they not always return the same data and although we instructed to return just the json string, it still sometimes adds the markdown characters to the returned string. To remove thsi you see the string replace calls, soe we ensure the string is stripped from any markdown, when we try to map it to a class.
+Now, the thing with these models is that they not always return the same data and although we instructed to return just the json string, it still sometimes adds the markdown characters to the returned string. To remove this, you see calls to `string.Replace`, so we ensure the string is stripped from any unwanted markdown, when we try to map it to a class.
 
 The class we map the data to looks as follows:
 
@@ -246,10 +254,9 @@ public class PasteResult
 }
 ```
 
-
 ### Calling Semantic Kernel to provide results
 
-To handle the click event on the "smart paste" button to paste the clipboard email conversation, we then call the previously created function. 
+To handle the click event on the "smart paste" button to paste the clipboard email conversation, we then call the previously created function.
 
 ``` C#
     private async Task btnPasteOnclick()
@@ -273,6 +280,7 @@ To handle the click event on the "smart paste" button to paste the clipboard ema
 
 This method is bound to the button, using the razor syntax in the blazor page.
 The button definition looks as follows:
+
 ```html
     <button @onclick="btnPasteOnclick">Paste From Clipboard</button>
 ```
@@ -289,7 +297,7 @@ To: Reservations <reservations@thedixon.co.uk>
 Subject: Re: I like to make a reservation
 
 Sufia, 
-Absolutely, my wife is vegitarian, I am good with anything.
+Absolutely, my wife is vegetarian, I am good with anything.
 One note, I am quite tall so it would be great if you can accomodate us a room with a larger bed.
 
 We land at Heathrow around noon and will travel to the hotel. If the rooms are not ready, we will drop our bags and check in later. Of course it would be awesome if at least one room would be available so we can freshen up.
@@ -357,7 +365,7 @@ Copy this text to the clipboard and then click the button Smart Paste that you c
 
 You can expect that a room of type `King` is selected, since it has a larger bed, and that the food option for a vegetarian is selected. That the check in date is Saturday 26th and check out date 28th. The telephone number should contain the cell phone number that is in the signature of Marcel.
 
-You can test various types of rooms or foodpackages, by adding or removing rooms from the database using the blazor UI or making changes to the email conversation.
+You can test various types of rooms or food packages, by adding or removing rooms from the database using the blazor UI or making changes to the email conversation.
 
 ## Using smart components
 
