@@ -12,17 +12,17 @@ To save time, we have prepared an EntraID tenant with an app registration for yo
 
 | | |
 | - | - |
-| Tenant ID | `5076e6b9-cd96-42bb-be9e-b5553205867f` |
-| Tenant domain | `vriesmarcel1972hotmail.onmicrosoft.com` |
+| Tenant ID | `96e49a13-05af-4172-8df0-b4b3cf98dd20` |
+| Tenant domain | `xebiacommunityeventsoutlook.onmicrosoft.com` |
 
-## Details about the app registration
+### Details about the app registration
 
 | | |
 | - | - |
 | Name | `HMS Blazor` |
-| ClientId | `b0dde800-5763-4578-bfef-2df34c312b5e` |
-| Authority | `https://login.microsoftonline.com/5076e6b9-cd96-42bb-be9e-b5553205867f` |
-| PrincipalId | `1eeeb31b-7145-46d6-b8e4-715c16d8da55` (used for app role assignments) |
+| ClientId | `f1d141cf-c7fe-442d-93ec-53a72a416d8a` |
+| Authority | `https://login.microsoftonline.com/96e49a13-05af-4172-8df0-b4b3cf98dd20` |
+| PrincipalId | `0a4aa37c-2b18-4140-a72f-fbd064594fcf` (used for app role assignments) |
 
 ### App roles
 
@@ -30,8 +30,8 @@ The app registration publishes two app roles: `Role.Owner` and `Role.Manager`. A
 
 | Role | ID | Name |
 | - | - | - |
-| Owner | `15840c58-944a-4486-8177-1fb015994d00` | `Role.Owner` |
-| Manager | `604d3811-b467-4dfb-8211-9141b7b16a99` | `Role.Manager` |
+| Owner | `abf552d3-cc1b-49ef-b3a1-30fbba20230f` | `Role.Owner` |
+| Manager | `e0dba571-6d4e-4d41-ac60-6a58d3f4064f` | `Role.Manager` |
 
 > Note: you can assign app roles to an EntraID User using the Graph. See [Grant an appRoleAssignment to a user](https://learn.microsoft.com/en-us/graph/api/user-post-approleassignments).
 
@@ -41,8 +41,8 @@ These are the user accounts you use for testing the integration. Sign in with th
 
 | User name | Password | Roles |
 | - | - | - |
-| `hms_owner@vriesmarcel1972hotmail.onmicrosoft.com` | `HMSOwner!@#` | `Role.Owner`, `Role.Manager` |
-| `hms_manager@vriesmarcel1972hotmail.onmicrosoft.com` | `HMSManager!@#` | `Role.Manager` |
+| `hms_owner@xebiacommunityeventsoutlook.onmicrosoft.com` | `HMSOwner!@#` | `Role.Owner`, `Role.Manager` |
+| `hms_manager@xebiacommunityeventsoutlook.onmicrosoft.com` | `HMSManager!@#` | `Role.Manager` |
 
 As you can see, the `hms_owner` user has both the `Role.Owner` and the `Role.Manager` roles, whereas `hms_manager` only has `Role.Manager`. This means that we can give `hms_owner` additional access to certain features.
 
@@ -50,18 +50,21 @@ As you can see, the `hms_owner` user has both the `Role.Owner` and the `Role.Man
 
 ### Setup authentication in HmsBlazor
 
-To enable authentication in our Blazor app, we need to add a Nuget package to the `HmsBlazor.csproj`. Add the following package to the `<PackageReferences>` node:
+To enable authentication in our Blazor app, we need to add some Nuget packages to the `HmsBlazor.csproj`. Add the following packages to the `<PackageReferences>` node:
 
 ```xml
     <PackageReference Include="Microsoft.Identity.Web" Version="3.3.1" />
+    <PackageReference Include="Microsoft.Identity.Web.UI" Version="3.3.1" />
 ```
+
+The `Microsoft.Identity.Web.UI` provides some basic building blocks for signing in and out of the application.
 
 In the `appsettings.json` of the `HmsBlazor` project, add the following section:
 
 ```json
   "EntraID": {
-    "Authority": "https://login.microsoftonline.com/5076e6b9-cd96-42bb-be9e-b5553205867f",
-    "ClientId": "b0dde800-5763-4578-bfef-2df34c312b5e",
+    "Authority": "https://login.microsoftonline.com/96e49a13-05af-4172-8df0-b4b3cf98dd20",
+    "ClientId": "f1d141cf-c7fe-442d-93ec-53a72a416d8a",
     "CallbackPath": "/signin-oidc",
     "ValidateAuthority": true
   }
@@ -79,6 +82,9 @@ Add the following lines just before the line `var app = builder.Build();`:
 builder.Services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
     .AddMicrosoftIdentityWebApp(builder.Configuration.GetSection("EntraID"));
 
+builder.Services.AddControllersWithViews()
+                .AddMicrosoftIdentityUI();
+
 // ...
 
 var app = builder.Build();
@@ -86,9 +92,11 @@ var app = builder.Build();
 
 This adds authentication middleware, configured to use the Microsoft Identity framework and configuration that we just added to `appsettings.json`. You will need to add `using` statements to the top of the file to resolve `OpenIdConnectDefaults` and `.AddMicrosoftIdentityWebApp()`:
 
+
 ```csharp
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.Identity.Web;
+using Microsoft.Identity.Web.UI;
 ```
 
 Next, we need to tell the application that it has to use the authorization and authentication middleware. Scroll down a bit in `Program.cs` and add the following lines:
@@ -104,9 +112,65 @@ app.UseAuthorization(); // <-- add this
 app.MapRazorComponents<App>()
 ```
 
+And, if you did not do so already in the labs for adding API's, add:
+
+```csharp
+app.MapControllers(); // just before app.Run();
+```
+
 The order of these statements are important, so make sure you add them in the spot indicated above.
 
 Now the application is able to perform authentication and you can do authorization checks. But this will not happen automatically. You have to specify which pages should have authorization. We will do this in the next steps.
+
+#### Handling Authentication UI
+
+We have added UI elements for signing in and out of the application. Let's add some UI that lets the user sign in, and allows us to show/hide parts based on the signin status of the user.
+
+First, replace the contents of `Routes.razor` with:
+
+```html
+<CascadingAuthenticationState>
+    <Router AppAssembly="typeof(Program).Assembly" AdditionalAssemblies="new[] { typeof(Client._Imports).Assembly }">
+        <Found Context="routeData">
+            <AuthorizeRouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)" />
+            <FocusOnNavigate RouteData="routeData" Selector="h1" />
+        </Found>
+    </Router>
+</CascadingAuthenticationState>
+```
+
+This wraps the original `<Router>` element in a `<CascadingAuthenticationState>` and replaces `<RouteView>` with a `<AuthorizeRouteView>`. The result of this is that you can now use `<AuthorizeView>` directives in your pages for hiding/showing parts.
+
+To make authorization easily available everywhere in your app, add the following lines to `_Imports.razor` in the `HmsBlazor` project.
+
+```csharp
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Components.Authorization
+```
+
+Next, add a component for siging in and out of the app. Add a file to `HmsBlazor` under `Components/Layout` called `LoginDisplay.razor`:
+
+```html
+<AuthorizeView>
+    <Authorized>
+        Hello, @context.User.Identity.Name!
+        <a href="MicrosoftIdentity/Account/SignOut">Sign Out</a>
+    </Authorized>
+    <NotAuthorized>
+        <a href="MicrosoftIdentity/Account/SignIn">Sign In</a>
+    </NotAuthorized>
+</AuthorizeView>
+```
+
+This component displays the user's name and a "Sign Out" button when the user is signed in. When the user is not signed in, it will display a "Sign In" button. Note that the links for `Sign Out` and `Sign In` point to `/MicrosoftIdentity/Account/<action>`. These routes were automatically added when you called `builder.Services.AddControllersWithViews().AddMicrosoftIdentityUI();`.
+
+In `MainLayout.razor`, replace the line that contains the "About" button (line 10) with:
+
+```html
+            <LoginDisplay />
+```
+
+This will embed the component you just created on every page.
 
 #### Handling Access Denied
 
@@ -115,7 +179,7 @@ The authorization middleware will redirect to a default page when access is deni
 Add a page to the `HmsBlazor.Client` project (under `Pages`) named `AccessDenied.razor`. Paste the following contents:
 
 ```html
-@page "/Account/AccessDenied"
+@page "/MicrosoftIdentity/Account/AccessDenied"
 
 <h3>Access Denied</h3>
 
@@ -124,11 +188,6 @@ Add a page to the `HmsBlazor.Client` project (under `Pages`) named `AccessDenied
 <p>
     You are not authorized to access this resource.
 </p>
-
-@code {
-
-}
-
 ```
 
 ### Enforce authentication and authorization
@@ -193,3 +252,4 @@ Remove `Login.razor`
 
 In addition, you would also cleanup the code paths that have to deal with authentication and the `Login` table from the database.
 
+You can also remove the old `Logout` button from the `Home.razor` (Manager Dashboard) because we now have this nicely embedded in the header.
