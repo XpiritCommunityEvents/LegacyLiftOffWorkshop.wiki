@@ -34,6 +34,8 @@ In the `Program.cs` file, add the following lines of code:
 ``` c#
 builder.Services.AddControllers();
 
+// ...
+
 app.MapControllers();
 
 app.MapRazorComponents<App>()
@@ -116,10 +118,12 @@ In order to use this code, we also need to make a few changes, since the `HttpCl
 ``` c#
 var baseAddress = builder.Configuration.GetValue<string>("BaseUrl");
 
-builder.Services.AddScoped(http => new HttpClient
-{
-    BaseAddress = new Uri(baseAddress)
-});
+builder.Services.AddHttpClient("HmsApi", 
+    client => client.BaseAddress = new Uri(baseAddress));
+
+builder.Services.AddScoped(sp => sp.GetRequiredService<IHttpClientFactory>()
+    .CreateClient("HmsApi"));
+
 ```
 
 This code retrieves the base URI of the application from the configuration context. This configuration needs to be provided. For this we change the `appsettings.json` file to contain the extra line with the `BaseUrl` configuration. This looks as follows:
@@ -133,11 +137,11 @@ This code retrieves the base URI of the application from the configuration conte
     }
   },
   "AllowedHosts": "*",
-  "BaseUrl": "https://localhost:7000"
+  "BaseUrl": "https://localhost:7219"
 }
 ```
 
-Now compile the application and navigate tot the `addroom` Blazor component as we did in the previous lab. Now, you will see the exact same page, but the data is now comming from the Web API that we are hosting.
+Now compile the application and navigate to the `addroom` Blazor component as we did in the previous lab. Now, you will see the exact same page, but the data is now coming from the Web API that we are hosting.
 
 ## Finalizing API usage
 
@@ -145,4 +149,4 @@ For all the subsequent razor pages, do exactly the same. Prompt Copilot to make 
 
 ## Conclusion
 
-We now used **OpenAI** to first generate our controller classes and then used **Copilot** to make the code changes we need to use the API. We now have our application using a multi-tier architecture, where the UI is generated on the server, to retrieve data or modify data we use an API that is hosted on the server and we now have a web application that uses less resources than using a Citrix server or Azure virtual Screens to host our Windows Screens application. Giving us scalabillty and much cheaper hosting then we had in the past.
+We now used **OpenAI** to first generate our controller classes and then used **Copilot** to make the code changes we need to use the API. We now have our application using a multi-tier architecture, where the UI is rendered on the server, to retrieve data or modify data we use an API that is hosted on the server and we now have a web application that uses less resources than using a Citrix server or Azure virtual Screens to host our Windows Screens application. Giving us scalabillty and much cheaper hosting than we had in the past.
