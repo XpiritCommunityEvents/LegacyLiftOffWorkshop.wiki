@@ -95,6 +95,7 @@ This adds authentication middleware, configured to use the Microsoft Identity fr
 
 ```csharp
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Identity.Web;
 using Microsoft.Identity.Web.UI;
 ```
@@ -106,9 +107,20 @@ Next, we need to tell the application that it has to use the authorization and a
 app.UseStaticFiles();
 app.UseAntiforgery();
 
-app.UseAuthentication(); // <-- add this
-app.UseAuthorization(); // <-- add this
+// Add the following code:
+var forwardedHeadersOptions = new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto | ForwardedHeaders.XForwardedHost
+};
+forwardedHeadersOptions.KnownNetworks.Clear(); // Loopback by default, this clears it
+forwardedHeadersOptions.KnownProxies.Clear(); // Loopback by default, this clears it
 
+app.UseForwardedHeaders(forwardedHeadersOptions);
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+// this line already exists
 app.MapRazorComponents<App>()
 ```
 
@@ -121,6 +133,10 @@ app.MapControllers(); // just before app.Run();
 The order of these statements are important, so make sure you add them in the spot indicated above.
 
 Now the application is able to perform authentication and you can do authorization checks. But this will not happen automatically. You have to specify which pages should have authorization. We will do this in the next steps.
+
+> 👉🏻 The reason we added `app.UseForwardedHeaders(...)` is because GitHub Codespaces publishes your web app on an external URL: `https://<codespace-name>-7219.app.github.dev/`, which handles the port forwarding to your application running inside the Codespaces container while debugging. To make sure that the authentication reports the correct reply url to Entra ID (not `https://localhost:7219/signin-oidc` but your public Codespaces url), the app needs to listen to `X-Forwarded-*` headers which are sent to your app by the proxy server. See [Configure ASP.NET Core to work with proxy servers and load balancers](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/proxy-load-balancer?view=aspnetcore-8.0#forwarded-headers) for more details.
+
+> 👉🏻 When your Codespace was created, we have automatically added your public URL to the list of reply URLs through some automation. If you're interested, you can review the `/.github/workflows/register-codespace.yml` to see how this was done automatically.
 
 #### Handling Authentication UI
 
