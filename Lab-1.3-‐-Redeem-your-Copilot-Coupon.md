@@ -1,6 +1,6 @@
 # Redeem your Copilot Coupon
 
-To work with Copilot you need a subscription. For this Hands-on lab we arranged a trial version for you that you can redeem by using a coupon code that we have for you. Please follow along with the next steps carefully to redeem your Copilot trial subscription. The coupon gives access to Copilot for 7 days.
+To work with Copilot, you need a subscription. For this Hands-on lab we arranged a trial version for you that you can redeem by using a coupon code. Please follow along with the next steps carefully to redeem your Copilot trial subscription. The coupon gives access to Copilot for 7 days.
 
 ## :shoe: Step 1
 
@@ -11,6 +11,7 @@ Verify you are logged in, otherwise the next steps will fail and the voucher get
 ## :triangular_flag_on_post: Step 2
 
 Browse  to https://github.com/redeem/cfp-code-to-cloud-las-2024-03. At the page, fill in your adress. It will not ask for a Credit Card.
+
 ![Redeem coupon page](images/image.png)
 Fill in all required fields and click `Save`.
 
@@ -22,15 +23,17 @@ Next, you will see the redeem option for the coupon. This should look as follows
 ## :construction_worker: Step 3
 
 You should now see on your github dashboard that you have Copilot available.
+
 ![Dashboard Showing success](images/image-2.png)
 
 ## :rotating_light: Step 4
 
 Now browse to the following location:
 https://github.com/github-copilot/free_signup and you should see you are eligible to use Copilot. This looks as follows:
+
 ![Eligible](images/image-3.png)
 
-Click on the `Get access to GitHub Copilot` button
+Click on the `Get access to GitHub Copilot` button.
 
 ## :rocket: Step 5
 
