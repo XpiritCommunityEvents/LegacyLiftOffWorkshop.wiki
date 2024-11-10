@@ -4,6 +4,8 @@ First, scaffold a new Blazor application. Later in the labs, we want to leverage
 
 ## Steps
 
+### 🎉 Create new Blazor project
+
 - In the Terminal in your Codespace, type:
 
 ```bash
@@ -11,6 +13,8 @@ dotnet new blazor -int auto -o code/start/HmsBlazor
 ```
 
 Now, we will start the migration. In this first iteration, we will reuse the existing `DataAccess` logic from the Forms application.
+
+### 🧳 Initial migration steps
 
 - Copy the `DataAccess.cs` file from the `code/start/legacy/Project_HMS/Project_HMS` folder into your new Blazor app (in `code/start/HmsBlazor/HmsBlazor`). If you like, you can change the namespace the class is in, or leave it as is. For this lab, we assume that the fully qualified class name will remain `Project_HMS.DataAccess`.
 - For interacting with SQL Server, the old code uses the `System.Data.SqlClient` library. This has been replaced by Microsoft by a more modern implementation called `Microsoft.Data.SqlClient` which comes as a Nuget package. We need to install it:
@@ -28,6 +32,8 @@ Now becomes:
 `using Microsoft.Data.SqlClient;`
 
 Now you can compile your Blazor application again.
+
+### 🔌 Wire up DataAccess in the Blazor app
 
 In Blazor, we can use Dependency Injection for using the `DataAccess` class in our pages. Therefore, we need to register it in the DI Container.
 
@@ -51,4 +57,3 @@ Since we're using a development container for SQL Server, we need to tweak the c
 `;TrustServerCertificate=True`
 
 This will make the `SqlConnection` accept the development certificate that the SQL Docker container returns.
-
