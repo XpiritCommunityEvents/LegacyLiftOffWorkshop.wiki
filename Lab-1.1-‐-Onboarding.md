@@ -6,7 +6,7 @@ In this Hands-On Lab, you will visit our HOL repository on GitHub, create a new 
 
 ## Steps
 
-### Step 1: :compass: Find the right repository and create an issue
+### Step 1:🧭 Find the right repository and create an issue
 
 In order to go through the hands-on labs, you will need your own repository. This way, you can freely explore and try out new things without fearing that you will break things for other people.
 
@@ -26,7 +26,7 @@ To get you repository created, you need to create an issue in our [template repo
 - Mention `@roycornelissen` and/or `@vriesmarcel` in the description
 - Click `Submit new issue`
 
-### Step 2: :hourglass: Wait for your issue to be closed
+### Step 2:⏳ Wait for your issue to be closed
 
 Your moderators will monitor the incoming issues and close them. By closing them, [a GitHub workflow](https://github.com/XpiritCommunityEvents/LegacyLiftOffWorkshop/blob/main/.github/workflows/provision-env.yml) will provision a copy of the repo for you to work on.
 
@@ -34,7 +34,7 @@ The workflow will create a repository called `attendeello-<YourGitHubHandle>` in
 
 If you are interested in what this workflow does, navigate to the `.github/workflows` folder and open the workflow file `provision-env.yml`.
 
-### Step 3: :+1: Accept your invitation
+### Step 3: 👍🏻 Accept your invitation
 
 - After your repository has been provisioned, you should receive an invitation in your inbox. It will be in your email and also in the notifications (📥 icon top right, next to your profile picture on the GitHub website).
 - Accept the invitation labeled `Invitation to join XpiritCommunityEvents/attendeello-<YourGitHubHandle> from ...`

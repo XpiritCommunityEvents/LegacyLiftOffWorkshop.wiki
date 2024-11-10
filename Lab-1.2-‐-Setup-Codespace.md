@@ -1,10 +1,10 @@
 ## Objective
 
-The objective of this Hands-On Lab is to get you familiar with GitHub Codespace and to set up a Codespace for your repository with specific extensions and configurations. You can then use this codespace to work on the exercises in the next Labs. :hammer:
+The objective of this Hands-On Lab is to get you familiar with GitHub Codespace and to set up a Codespace for your repository with specific extensions and configurations. You can then use this codespace to work on the exercises in the next Labs. 🔨
 
 ## Steps
 
-### Step 1: :computer: Create a Codespace in your repository
+### Step 1:💻 Create a Codespace in your repository
 
 Each Codespace you create is hosted by GitHub in a Docker container, running on a virtual machine. You can choose from a selection of virtual machine types, from 2 cores, 8 GB RAM, and 32 GB storage, up to 32 cores, 64 GB RAM, and 128 GB storage.
 
@@ -19,7 +19,7 @@ We have already prepared a Codespace definition that sets you up for today's lab
 
 Your Codespace is being created. After a minute or so, you will be able to see your Codespace in the browser. It will look very similar to the Visual Studio Code UI.
 
-### Step 2: :wrench: Inspect Codespace
+### Step 2: 🔧 Inspect Codespace
 
 #### VSCode extensions and lifecycle events
 
@@ -112,4 +112,4 @@ Keep the tab with your Codespace open for the remainder of the day. In case you 
 
 ## Wrap-up
 
-Imagine a new developer joining the team and hitting the ground running with a Codespace like this, because there is no [yak shaving](https://en.wiktionary.org/wiki/yak_shaving) involved getting to the first commit :rocket:
+Imagine a new developer joining the team and hitting the ground running with a Codespace like this, because there is no [yak shaving](https://en.wiktionary.org/wiki/yak_shaving) involved getting to the first commit 🚀

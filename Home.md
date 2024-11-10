@@ -1,6 +1,6 @@
 ![Header](./images/header_orlando2024.png)
 
-## :rocket: Legacy Lift-off: Bringing Your Legacy .NET Application into the Modern Cloud and AI Age
+## 🚀 Legacy Lift-off: Bringing Your Legacy .NET Application into the Modern Cloud and AI Age
 
 Welcome to the lab section of the "Legacy Lift-off" workshop, led by [Marcel de Vries](https://github.com/vriesmarcel) and [Roy Cornelissen](https://github.com/roycornelissen).
 

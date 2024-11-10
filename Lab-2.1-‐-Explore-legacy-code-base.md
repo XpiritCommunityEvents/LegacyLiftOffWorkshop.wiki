@@ -8,7 +8,7 @@ In this lab, you will get familiar with the HMS application via Copilot. You wil
 
 In the previous labs, you installed Copilot in your Codespace. Validate you are automatically signed in with the same GitHub account as the one you used to redeem the Copilot coupon (Lab 1.3)
 
-### :paintbrush: Explain the legacy project
+### 🖌️ Explain the legacy project
 
 In this exercise you are going to get familiar with the code of the legacy application.
 

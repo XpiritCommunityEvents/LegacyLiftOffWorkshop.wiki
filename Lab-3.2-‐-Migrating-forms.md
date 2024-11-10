@@ -63,4 +63,4 @@ Here you do the same: you compile the project, start it and then navigate to the
 
 You do exactly the same steps for all subsequent Forms you have in the `Project_HMS` project we provided. After generating the output, you create a corresponding Razor page in the Server project and you fix some minor things so that the code compiles. After converting each page, test it, so you end with all pages working.
 
-## :clock: If Time Permits
+## 🕣 If Time Permits

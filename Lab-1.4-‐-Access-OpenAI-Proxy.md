@@ -4,7 +4,7 @@ The objective of this lab is to give you access to our **OpenAI Proxy Playground
 
 ## Steps
 
-### :memo: Signup with your GitHub handle
+### 📋 Signup with your GitHub handle
 
 Navigate to the following URL in your web browser: https://icy-smoke-02b1c2d03.5.azurestaticapps.net/event/6038-5e5d
 
@@ -34,7 +34,7 @@ A page will appear that looks like this:
 
 In the top right corner, paste the API Key from the previous step into the input box labeled `Enter your API Key` and press `Authorize`.
 
-### :wrench: Setup
+### 🔧 Setup
 
 On the right side of the web page, set some defaults:
 
@@ -42,7 +42,7 @@ On the right side of the web page, set some defaults:
 - Max tokens: `4096` - this is the maximum value for this model
 - Temperature: `0.1` - this will make the model produce more deterministic responses, which is desirable in code generation situations
 
-### :speech_balloon: Validation
+### 💬 Validation
 
 Validate that you can interact with the model by entering a chat message.
 

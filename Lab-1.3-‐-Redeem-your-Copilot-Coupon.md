@@ -2,13 +2,13 @@
 
 To work with Copilot, you need a subscription. For this Hands-on lab we arranged a trial version for you that you can redeem by using a coupon code. Please follow along with the next steps carefully to redeem your Copilot trial subscription. The coupon gives access to Copilot for 7 days.
 
-## :shoe: Step 1
+## 👟 Step 1
 
 Log in to GitHub with the GitHub user you want to use during the workshop.
 
 Verify you are logged in, otherwise the next steps will fail and the voucher gets voided!
 
-## :triangular_flag_on_post: Step 2
+## 🚩 Step 2
 
 Browse  to https://github.com/redeem/cfp-code-to-cloud-las-2024-03. At the page, fill in your adress. It will not ask for a Credit Card.
 
@@ -20,13 +20,13 @@ Next, you will see the redeem option for the coupon. This should look as follows
 
 :point_up_2: Click Redeem.
 
-## :construction_worker: Step 3
+## 👷🏻 Step 3
 
 You should now see on your github dashboard that you have Copilot available.
 
 ![Dashboard Showing success](images/image-2.png)
 
-## :rotating_light: Step 4
+## 🚨 Step 4
 
 Now browse to the following location:
 https://github.com/github-copilot/free_signup and you should see you are eligible to use Copilot. This looks as follows:
@@ -35,7 +35,7 @@ https://github.com/github-copilot/free_signup and you should see you are eligibl
 
 Click on the `Get access to GitHub Copilot` button.
 
-## :rocket: Step 5
+## 🚀 Step 5
 
 Configure Copilot so that it will not feed your data into the model for training purposes. This is done by **de-selecting** the option `Allow GitHub to use my code snippets for product improvements`
 
@@ -45,6 +45,6 @@ One other setting that is important is that you `Allow` or `Disallow` the use of
 
 :point_up_2: Click "Save and get started"
 
-## Step 6 :tada: You are done and ready to use Copilot!
+## Step 6🎉 You are done and ready to use Copilot!
 
 ![Alt text](images/image-5.png)
