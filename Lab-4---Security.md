@@ -17,6 +17,7 @@ GitHub advanced security is comprised out of three parts.
 
 The next three labs will help you enable this for our project.
 
- - [Lab-3.1-‐-Enabling-and-using-Dependabot-on-your-repository](Lab-3.1-‐-Enabling-and-using-Dependabot-on-your-repository.md)
-- [Lab-3.2-‐-Enabling-Code-Scanning](Lab-3.2-‐-Enabling-Code-Scanning.md)
-- [Lab-3.3-‐-Enable-Secret-Scanning](Lab-3.3-‐-Enable-Secret-Scanning.md)
+ - [Lab-4.1-‐-Enabling-and-using-Dependabot-on-your-repository](Lab-4.1-‐-Enabling-and-using-Dependabot-on-your-repository.md)
+- [Lab-4.2-‐-Enabling-Code-Scanning](Lab-4.2-‐-Enabling-Code-Scanning.md)
+- [Lab-4.3-‐-Enable-Secret-Scanning](Lab-4.3-‐-Enable-Secret-Scanning.md)
+- [Lab 4.4---Managing Secrets in .NET applications](Lab-4.4---Managing-Secrets-in-dotnet.md)
