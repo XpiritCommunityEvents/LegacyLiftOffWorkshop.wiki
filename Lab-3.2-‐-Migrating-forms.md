@@ -64,3 +64,31 @@ Here you do the same: you compile the project, start it and then navigate to the
 You do exactly the same steps for all subsequent Forms you have in the `Project_HMS` project we provided. After generating the output, you create a corresponding Razor page in the Server project and you fix some minor things so that the code compiles. After converting each page, test it, so you end with all pages working.
 
 ## 🕣 If Time Permits
+
+If time permits, perhaps you can make the pages look a little bit better. For example, you can apply some Bootstrap CSS styles to controls:
+
+```html
+    <div class="form-group">
+        <label>Bill Id:</label>
+        <input @bind="txtBId" class="form-control" />
+    </div>
+```
+
+This will wrap the `txtBId` in a container with a certain spacing and styling, as well as applying a nice style to the input box.
+
+Also, you can diversify the buttons a bit by applying different styles to make them look more distinctive. For example:
+
+```html
+<div class="button-group">
+    <button @onclick="PopulateGridView" class="btn btn-primary">Load Data</button>
+    <button @onclick="ClearContent" class="btn btn-danger">Clear</button>
+    <button @onclick="btnCalculate_Click" class="btn btn-success">Calculate</button>
+    <button @onclick="btnPrint_Click" class="btn btn-secondary">Print</button>
+    <button @onclick="btnUpdate_Click" class="btn btn-success">Update</button>
+    <button @onclick="btnBack_Click" class="btn btn-secondary">Back</button>
+</div>
+```
+
+Here we use different button styles such as `btn-primary`, `btn-success` or `btn-danger` to indicate the nature of their action.
+
+If you're a real CSS wizard, you can probably make your app look even better.
