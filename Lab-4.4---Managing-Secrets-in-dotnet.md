@@ -60,4 +60,4 @@ In your application's code you can simply use the data that is available for the
    }
 ```
 
-The values you entered from OpenAI are used in subsequent labs and can be retrieved the same way as with the connection string.
+The values you entered from OpenAI are used in subsequent labs and can be retrieved the same way as the connection string.

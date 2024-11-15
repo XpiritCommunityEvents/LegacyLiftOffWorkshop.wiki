@@ -11,13 +11,23 @@ Secret scanning will scan your entire Git history on all branches present in you
 
 If someone checks a secret with a known pattern into a public or private repository on GitHub, secret scanning catches the secret as it's checked in, and helps you mitigate the impact of the leak. Repository administrators are notified about any that contains a secret, and they can quickly view all detected secrets in the Security tab for the repository.
 
-- Navigate to the `Settings` of your repository, click `Code Security & analysis` click `Enable` for the `Secret Scanning` feature.
+- Navigate to the `Settings` of your repository, click `Code Security` click `Enable` for the `Secret Scanning` feature.
+
+![Enable Secret Scanning](images/SecretScanning.png)
 
 Secret Scanning is now enabled for your repository. 
 
+After enabling Secret Scanning, you get aditional options:
+
+![alt text](images/ExtraOptionsSecretScan.png)
+
+Aso enable the Scan for generic secret, Non-provider patterns and Push Protection.
+
+This will widen the search and also uses AI to scan the code on potential secrets hidden in the code base.
+
 GitHub performs secret scanning on public and private repositories for secret patterns provided by GitHub and GitHub partners. However, there can be situations where you want to scan for other secret patterns in your private repositories. For example, you might have a secret pattern that is internal to your organization. For these situations, you can define custom secret scanning patterns in your enterprise, organization, or private repository on GitHub.
 
-You can define up to 20 custom patterns for each private repository, organization, or enterprise account and options to define these are enabled after you enable the `Secret Scanning` feature in your `Security & analysis` settings. We'll not go into the custom patterns in this lab, but for more information refer to: [https://docs.github.com/en/code-security/secret-scanning/defining-custom-patterns-for-secret-scanning](https://docs.github.com/en/code-security/secret-scanning/defining-custom-patterns-for-secret-scanning)
+You can define up to 100 custom patterns for each private repository, organization, or enterprise account and options to define these are enabled after you enable the `Secret Scanning` feature in your `Security & analysis` settings. We'll not go into the custom patterns in this lab, but for more information refer to: [https://docs.github.com/en/code-security/secret-scanning/defining-custom-patterns-for-secret-scanning](https://docs.github.com/en/code-security/secret-scanning/defining-custom-patterns-for-secret-scanning)
 
 Now that you've set up Secret Scanning, let's understand where you can view the Secret Scanning alerts and ultimately try it out and trigger it ourselves by inserting a connection string in the next parts of the lab exercise.
 
@@ -33,17 +43,13 @@ Once a secret has been committed to a repository, you should consider the secret
 * For a compromised GitHub personal access token, delete the compromised token, create a new token, and update any services that use the old token. 
 * For all other secrets, first verify that the secret committed to GitHub is valid. If so, create a new secret, update any services that use the old secret, and then delete the old secret.
 
-### 💡 Triggering Secret Scanning by inserting a connection string
-You can trigger the Secret Scanning functionality by inserting a secret in your repository yourself. To do so, try if you can manage to execute the following steps:
-* Go to the [Azure Portal](https://portal.azure.com/)
-* Create, for example, a storage account within your own subscription
-* Once this is created, copy the connection string to the storage account (navigate to `Access keys`)
-* Go back to your code
-* Open the file `<yourrepo>/frontend/appsettings.json`, 
-* At the end of the file, append the file with a `StorageAccountConnectionString` element and paste the copied connection string. 
-* Commit your changes and see whether you have been able to trigger a Secret Scanning alert (give the workflow some time to run after the commit) 
+By now you should have gotten an alert that a secret is found in your codebase. This secret is the connectionstring to the database, that is in the DataAccess class.
 
-### 🤖 Using Copilot to generate a custom secret pattern 
+![alt text](images/SecretScanAlert.png)
+
+In the next Lab we will fix this issue.
+
+### 🤖 If time permits: Using Copilot to generate a custom secret pattern 
 What if you have some patterns within your company that you never want to commit to your source contol system. You can also use GHAS Secret scanning to add custom patterns. This is all based on Regular Expressions. So, let's as Copilot to generate a Regular Expression for a custom patterns.
 
 - Open Copilot chat in your Codespace by pressing the chat balloons in your left hand command bar
