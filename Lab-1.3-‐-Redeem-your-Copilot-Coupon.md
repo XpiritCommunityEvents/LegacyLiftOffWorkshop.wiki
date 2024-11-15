@@ -10,7 +10,7 @@ Verify you are logged in, otherwise the next steps will fail and the voucher get
 
 ## 🚩 Step 2: Redeem coupon
 
-Browse  to https://github.com/redeem/cfp-code-to-cloud-las-2024-03. At the page, fill in your adress. It will not ask for a Credit Card.
+Browse  to https://github.com/redeem/cfp-xebia24mco. At the page, fill in your adress. It will not ask for a Credit Card.
 
 ![Redeem coupon page](images/image.png)
 Fill in all required fields and click `Save`.
