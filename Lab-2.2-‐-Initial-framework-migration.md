@@ -30,7 +30,7 @@ First, it will ask you for the type of upgrade you want to do. If you want to ke
 
 Since we use Git for version control, there is no problem in doing an `In-place project ugprade`, since we can always revert our changes in case of problems.
 
-#### Preferred targat framework
+#### Preferred target framework
 
 Now, we have to choose which version of .NET our application should run on. Microsoft has made Windows Forms available in modern .NET, so we can choose a new framework. Let's go for `.NET 8.0`, which has LTS until November, 2026.
 
