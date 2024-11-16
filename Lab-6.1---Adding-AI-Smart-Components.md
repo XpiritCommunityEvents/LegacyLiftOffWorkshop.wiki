@@ -38,6 +38,17 @@ Here are the anotations for the fields:
   <input @bind="txtPhone" data-smartpaste-description="Customer phone number" />
   ```
 
+We also need to add the configuration to our Azure open AI services. For this we need to add the following to the appsettings.json file.
+
+``` json
+"SmartComponents": {
+  "ApiKey": "<API key from playground>",
+  "DeploymentName": "<deployment name>",
+  "Endpoint": "<endpoint from playground>"
+}
+```
+> note this is best done using the command line options we used in lab 4.4 Managing Secrets in .NET. This way you keep your key and API endpoint private and will it be added to a local file you have in stead of this app settings file.
+
 Finally, you make a change to the `Program.cs` file and add the following to activate the smart components AI backend:
 
 ``` C#
