@@ -1,23 +1,23 @@
-# Adding AI capabilities in your application
+# Adding RAG capabilities to AI in your application
 
 ## Objectives
-
-In this lab, you are going to add a very useful capability to the application that is going to use a LLM to help fill in a form for making reservations.
-
 By now, you have seen how we can use LLM's to help us convert existing software into new modern software that can even run in the cloud. But with the same models we can also augment our applications and make them "smarter".
+
+With SSmart Components we got already some nice results, what if we could even make the application smarter and let it retrieve information from our systems and then fill out the fields using the internal data?
 
 ## Adding AI capabilities using Semantic Kernel
 
-We are going to make a change to the `AddReservation` screen and we are going to add a smart paste capability to the form. This smart paste capability makes it possible to copy an email from a customer and simply paste the email into the form, resulting in all fields to be populated with the correct values, so we can very easily input the data. This is helpful for our users, since they don't have to parse the email themselves, translating it into a real booking.
+We are going to make again a change to the `AddReservation` screen and we are going to change the smart paste capability on the form. 
 
 The way we do this, is by using a C# library called [`Semantic Kernel`](https://www.nuget.org/packages/Microsoft.SemanticKernel), that makes it very easy to incorporate the features we used during our previous labs into your application.
 
-With `Semantic Kernel`, we are going to parse an email text, provide a system prompt with instructions to get data that we can bind to our form.
+With `Semantic Kernel`, we are going to parse the email text, provide a system prompt with instructions to get data that we can bind to our form.
 
 You add Semantic Kernel simply by adding the following NuGet Packages to the project:
 ``` xml
    <PackageReference Include="Microsoft.SemanticKernel" Version="1.25.0" />
 ``` 
+> Note: Currently the version of Semantic Kernel used in smart components is a different version as we are using in this lab. To ensure the two versions don't create problems, remove the package references to smart components that we added in the previous lab.
 
 ### Providing the prompt
 
@@ -41,84 +41,11 @@ You are an AI assistant that takes customer emails and converts them to a JSON s
 
 The user prompt will contain an email conversation that we can get from the clipboard, when we click a button that we call "smart paste".
 
-You can test this prompt using the playground and feed it the following email conversation:
-
-``` text
-From: Marcel de Vries <mdv@hotmail.com> 
-Sent: 22 October 2024 21:34
-To: Reservations <reservations@thedixon.co.uk>
-Subject: Re: I like to make a reservation
-
-Sufia, 
-Absolutely, my wife is vegetarian, I am good with anything.
-One note, I am quite tall so it would be great if you can accomodate us a room with a larger bed.
-
-We land at Heathrow around noon and will travel to the hotel. If the rooms are not ready, we will drop our bags and check in later. Of course it would be awesome if at least one room would be available so we can freshen up.
-
-Thanks 
-Marcel de Vries
-+31645113251 
-
-Sent from Nine
-________________________________________
-From: Reservations <reservations@thedixon.co.uk>
-Sent: Monday, October 21, 2024 4:15 PM
-To: MDV@HOTMAIL.COM
-Subject: Re: I like to make a reservation
-
-Dear Mr Devries,
- 
-Greetings from the Dixon Tower Bridge, Autograph Collection.
- 
-Thank you for inquiries to stay in our hotel.
-
-May I request for your approximate arrival time in the hotel, and I can note it in the booking to ensure a smooth arrival for you.
-
-Also can you provide some information about your food preferences, since our rooms include a meal every night.
- 
-Below, I have provided some information about our hotel, which I hope you will find useful prior to your stay with us.
- 
-•	Check in time is at 03:00 pm
-•	Checkout time is at 11:00 am
-•	Early check in is subject to availability on the day of arrival however we always try our very best to accommodate an earlier check if possible. We do recommend if you would like to confirm an early check in is to pre book from the night before if we have availability.
-•	To arrange a transfer, please advise us 72 hours in advance and my colleagues from the reception team will be more than happy to assist with these arrangements for you. They will require your complete flight details so they can quote the appropriate costs to you.
- 
-Please do let us know if there is anything else we can further assist prior to your arrival.
- 
-We are looking forward to Welcome you soon at The Dixon!
-
-Warm Regards
-Sufia
-T +44 (0) 203 959 2900
-reservations@thedixon.co.uk  |  thedixon.co.uk
-The Dixon, 211 Tooley St, London SE1 2JX
- 
-  
-Disclaimer
-This e-mail and any attachments hereto are strictly confidential and intended solely for the addressee. It may contain information which is privileged. If you are not the intended addressee, you must not disclose, forward, copy or take any action in relation to this e-mail or attachments. If you have received this e-mail in error, please delete it and notify postmaster@dominvsgroup.com
-________________________________________
-From: Marcel de Vries <mdv@hotmail.com> 
-Sent: 22 October 2024 21:34
-To: Reservations <reservations@thedixon.co.uk>
-Subject: I like to make a reservation
-
-L.s., 
-Next week Saturday we are traveling to London and we would like to stay at your hotel. I am traveling with my wife.
-The plan is that we stay for two days. 
-
-We land at Heathrow around noon and will travel to the hotel. If the rooms are not ready we will drop our bags and check in later. Of course it would be awesome if at least one room would be available so we can freshen up.
-
-Thanks 
-Marcel 
-
-Sent from Nine
-```
-
 The result should be a json string where there are no values for the properties `FoodPackage` and `RoomType`
 
 In order for the AI to know how to select a Food Package or a Room Type, we need to provide it this information. We can put it into the prompt, but we can also use the concept of plugins, where semeantic kernel will call functions for data it does not know how to retrieve.
 
-### Creating plugins to solve parts of the data
+### Creating plugins to retrieve data from our own systems
 
 In order to select the correct food package, we need to first query the database what food packages are available and then have the LLM decide which food package fits best for this customer request. To create such a function, you can create a C# function that will be called by Semantic Kernel automatically. We start by creating a class with a primary constructor, that will get the required parameters injected using dependency injection.
 The class looks as follows:
@@ -367,49 +294,24 @@ The button definition looks as follows:
     <button @onclick="btnPasteOnclick">Paste From Clipboard</button>
 ```
 
+The only thing we need to also resolve is access to the Clipboard. For this we are using a library that abstacts this for us. Add the following package to the project file:
+``` xml
+    <PackageReference Include="CurrieTechnologies.Razor.Clipboard" Version="1.6.0" />
+```
+And in the `App.razor` file we need to add an javascript library that creates the integration with the clipboard for us.
+Add the following lines to the `App.razor` file in your project:
+``` html
+<body>
+    <Routes />
+    <script src="_framework/blazor.web.js"></script>
+    <script src="_content/CurrieTechnologies.Razor.Clipboard/clipboard.min.js"></script>
+</body>
+```
 ## Test the implementation
 
-Now we want to test if we can get a booking inserted with a simple smart paste option.
-For this, use the following email conversation to see if it works:
-
-Use the previous shared email text. Select the text and put it on the clipboard. Now click the button Smart Paste that you created and see if the fields are filled out in the form according to your expectations.
+Now we want to test if we can get a booking inserted with a simple smart paste option. For this, use the email conversation from the previous lab to see if it works. Select the text and put it on the clipboard. Now click the button Smart Paste that you created and see if the fields are filled out in the form according to your expectations.
 
 You can expect that a room of type `King` is selected, since it has a larger bed, and that the food option for a vegetarian is selected. That the check in date is Saturday 26th and check out date 28th. The telephone number should contain the cell phone number that is in the signature of Marcel.
 
 You can test various types of rooms or food packages, by adding or removing rooms from the database using the blazor UI or making changes to the email conversation.
 
-## Using smart components
-
-Microsoft has released a package called [Smart Components](https://www.nuget.org/packages/SmartComponents.AspNetCore) that takes a similar approach as what we just created ourselves. This is specifically for Blazor applications and it is rather simple to use.
-
-To use Smart Components, you start with adding two packages to the `Client` project.
-
-```xml
- <PackageReference Include="SmartComponents.AspNetCore" Version="0.1.0-preview10148" />
- <PackageReference Include="SmartComponents.Inference.OpenAI" Version="0.1.0-preview10148" />
-```
-
-Next, you can add the `smart paste button` that is part of the smart components package.
-
-``` html
-<smart-paste-button>Smart paste</smart-paste-button>
-```
-
-Now, for the input types, you can provide a `smart paste context`, so the LLM that is used can interpret the input and infer the required values.
-
-So for the `CheckIn` and `CheckOut` dates, you can add the following additional context using the `data-smartpaste-description` attribute:
-
-``` html
-data-smartpaste-description="A date in the format of YYYY-MM-dd if you can't find the year assume current year 2024"
-```
-
-Finally, you make a change to the `Program.cs` file and add the following to activate the smart components AI backend:
-
-``` C#
-builder.Services.AddSmartComponents()
-       .WithInferenceBackend<AzureOpenAIInferenceBackend>();
-```
-
-Now try this and check if you can get the same results with this implementation. You will see that it is not so advanced to also get you the room and food package, since it does not know how to get to that data.
-
-@@TODO, Check if you can add functions like with semantic kernel.
