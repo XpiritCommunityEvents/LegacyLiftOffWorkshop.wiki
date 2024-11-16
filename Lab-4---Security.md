@@ -21,4 +21,4 @@ In the next three labs you will enable GitHub advanced security for our.
 - [[Lab 4.1 ‐ Enabling and using Dependabot on your repository|Lab 4.1 ‐ Enabling and using Dependabot on your repository]]
 - [[Lab 4.2 ‐ Enabling Code Scanning|Lab 4.2 ‐ Enabling Code Scanning]]
 - [[Lab 4.3 ‐ Enable Secret Scanning|Lab 4.3 ‐ Enable Secret Scanning]]
-- [[Lab 4.4 ‐ Managing Secrets in dotnet|Lab 4.4   Managing Secrets in dotnet]]
+- [[Lab 4.4 ‐ Managing Secrets in dotnet|Lab 4.4 - Managing Secrets in dotnet]]
