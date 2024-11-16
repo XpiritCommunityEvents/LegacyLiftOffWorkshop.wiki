@@ -14,6 +14,11 @@ The way we do this, is by using a C# library called [`Semantic Kernel`](https://
 
 With `Semantic Kernel`, we are going to parse an email text, provide a system prompt with instructions to get data that we can bind to our form.
 
+You add Semantic Kernel simply by adding the following NuGet Packages to the project:
+``` xml
+   <PackageReference Include="Microsoft.SemanticKernel" Version="1.25.0" />
+``` 
+
 ### Providing the prompt
 
 We are going to use the following system prompt:
@@ -35,6 +40,83 @@ You are an AI assistant that takes customer emails and converts them to a JSON s
 ```
 
 The user prompt will contain an email conversation that we can get from the clipboard, when we click a button that we call "smart paste".
+
+You can test this prompt using the playground and feed it the following email conversation:
+
+``` text
+From: Marcel de Vries <mdv@hotmail.com> 
+Sent: 22 October 2024 21:34
+To: Reservations <reservations@thedixon.co.uk>
+Subject: Re: I like to make a reservation
+
+Sufia, 
+Absolutely, my wife is vegetarian, I am good with anything.
+One note, I am quite tall so it would be great if you can accomodate us a room with a larger bed.
+
+We land at Heathrow around noon and will travel to the hotel. If the rooms are not ready, we will drop our bags and check in later. Of course it would be awesome if at least one room would be available so we can freshen up.
+
+Thanks 
+Marcel de Vries
++31645113251 
+
+Sent from Nine
+________________________________________
+From: Reservations <reservations@thedixon.co.uk>
+Sent: Monday, October 21, 2024 4:15 PM
+To: MDV@HOTMAIL.COM
+Subject: Re: I like to make a reservation
+
+Dear Mr Devries,
+ 
+Greetings from the Dixon Tower Bridge, Autograph Collection.
+ 
+Thank you for inquiries to stay in our hotel.
+
+May I request for your approximate arrival time in the hotel, and I can note it in the booking to ensure a smooth arrival for you.
+
+Also can you provide some information about your food preferences, since our rooms include a meal every night.
+ 
+Below, I have provided some information about our hotel, which I hope you will find useful prior to your stay with us.
+ 
+•	Check in time is at 03:00 pm
+•	Checkout time is at 11:00 am
+•	Early check in is subject to availability on the day of arrival however we always try our very best to accommodate an earlier check if possible. We do recommend if you would like to confirm an early check in is to pre book from the night before if we have availability.
+•	To arrange a transfer, please advise us 72 hours in advance and my colleagues from the reception team will be more than happy to assist with these arrangements for you. They will require your complete flight details so they can quote the appropriate costs to you.
+ 
+Please do let us know if there is anything else we can further assist prior to your arrival.
+ 
+We are looking forward to Welcome you soon at The Dixon!
+
+Warm Regards
+Sufia
+T +44 (0) 203 959 2900
+reservations@thedixon.co.uk  |  thedixon.co.uk
+The Dixon, 211 Tooley St, London SE1 2JX
+ 
+  
+Disclaimer
+This e-mail and any attachments hereto are strictly confidential and intended solely for the addressee. It may contain information which is privileged. If you are not the intended addressee, you must not disclose, forward, copy or take any action in relation to this e-mail or attachments. If you have received this e-mail in error, please delete it and notify postmaster@dominvsgroup.com
+________________________________________
+From: Marcel de Vries <mdv@hotmail.com> 
+Sent: 22 October 2024 21:34
+To: Reservations <reservations@thedixon.co.uk>
+Subject: I like to make a reservation
+
+L.s., 
+Next week Saturday we are traveling to London and we would like to stay at your hotel. I am traveling with my wife.
+The plan is that we stay for two days. 
+
+We land at Heathrow around noon and will travel to the hotel. If the rooms are not ready we will drop our bags and check in later. Of course it would be awesome if at least one room would be available so we can freshen up.
+
+Thanks 
+Marcel 
+
+Sent from Nine
+```
+
+The result should be a json string where there are no values for the properties `FoodPackage` and `RoomType`
+
+In order for the AI to know how to select a Food Package or a Room Type, we need to provide it this information. We can put it into the prompt, but we can also use the concept of plugins, where semeantic kernel will call functions for data it does not know how to retrieve.
 
 ### Creating plugins to solve parts of the data
 
@@ -187,7 +269,7 @@ Create a new class that looks as follows:
     }
 ```
 
-In the prompt you see that we instruct the LLM to retieve the data from any conversation that you migth have had with a customer. We retrieve an json string, since that is easy to convert to a class that contains the data and we can return this back to the caller. This data can then be used to databind to fields.
+In the prompt you see that we instruct the LLM to retieve the data from any conversation that you migth have had with a customer. We also instruct it to set a value to a default when it can not find the data. We ask it to return a json string, since that is easy to convert to a class that contains the data and we can return this back to the caller. This data can then be used to databind to fields.
 
 Now we add a function that we call `GetFieldMappingFromClipboard` that takes in the clipboard text and the configuration system that we get from dependency injection. we need th configuration system so we can retrieve the values for the `Model`, the `EndPoint` and the `ApiKey`
 
@@ -290,78 +372,7 @@ The button definition looks as follows:
 Now we want to test if we can get a booking inserted with a simple smart paste option.
 For this, use the following email conversation to see if it works:
 
-``` text
-From: Marcel de Vries <mdv@hotmail.com> 
-Sent: 22 October 2024 21:34
-To: Reservations <reservations@thedixon.co.uk>
-Subject: Re: I like to make a reservation
-
-Sufia, 
-Absolutely, my wife is vegetarian, I am good with anything.
-One note, I am quite tall so it would be great if you can accomodate us a room with a larger bed.
-
-We land at Heathrow around noon and will travel to the hotel. If the rooms are not ready, we will drop our bags and check in later. Of course it would be awesome if at least one room would be available so we can freshen up.
-
-Thanks 
-Marcel de Vries
-+31645113251 
-
-Sent from Nine
-________________________________________
-From: Reservations <reservations@thedixon.co.uk>
-Sent: Monday, October 21, 2024 4:15 PM
-To: MDV@HOTMAIL.COM
-Subject: Re: I like to make a reservation
-
-Dear Mr Devries,
- 
-Greetings from the Dixon Tower Bridge, Autograph Collection.
- 
-Thank you for inquiries to stay in our hotel.
-
-May I request for your approximate arrival time in the hotel, and I can note it in the booking to ensure a smooth arrival for you.
-
-Also can you provide some information about your food preferences, since our rooms include a meal every night.
- 
-Below, I have provided some information about our hotel, which I hope you will find useful prior to your stay with us.
- 
-•	Check in time is at 03:00 pm
-•	Checkout time is at 11:00 am
-•	Early check in is subject to availability on the day of arrival however we always try our very best to accommodate an earlier check if possible. We do recommend if you would like to confirm an early check in is to pre book from the night before if we have availability.
-•	To arrange a transfer, please advise us 72 hours in advance and my colleagues from the reception team will be more than happy to assist with these arrangements for you. They will require your complete flight details so they can quote the appropriate costs to you.
- 
-Please do let us know if there is anything else we can further assist prior to your arrival.
- 
-We are looking forward to Welcome you soon at The Dixon!
-
-Warm Regards
-Sufia
-T +44 (0) 203 959 2900
-reservations@thedixon.co.uk  |  thedixon.co.uk
-The Dixon, 211 Tooley St, London SE1 2JX
- 
-  
-Disclaimer
-This e-mail and any attachments hereto are strictly confidential and intended solely for the addressee. It may contain information which is privileged. If you are not the intended addressee, you must not disclose, forward, copy or take any action in relation to this e-mail or attachments. If you have received this e-mail in error, please delete it and notify postmaster@dominvsgroup.com
-________________________________________
-From: Marcel de Vries <mdv@hotmail.com> 
-Sent: 22 October 2024 21:34
-To: Reservations <reservations@thedixon.co.uk>
-Subject: I like to make a reservation
-
-L.s., 
-Next week Saturday we are traveling to London and we would like to stay at your hotel. I am traveling with my wife.
-The plan is that we stay for two days. 
-
-We land at Heathrow around noon and will travel to the hotel. If the rooms are not ready we will drop our bags and check in later. Of course it would be awesome if at least one room would be available so we can freshen up.
-
-Thanks 
-Marcel 
-
-Sent from Nine
-```
-
-Copy this text to the clipboard and then click the button Smart Paste that you created and see if the fields are filled out in the form according to your expectations.
+Use the previous shared email text. Select the text and put it on the clipboard. Now click the button Smart Paste that you created and see if the fields are filled out in the form according to your expectations.
 
 You can expect that a room of type `King` is selected, since it has a larger bed, and that the food option for a vegetarian is selected. That the check in date is Saturday 26th and check out date 28th. The telephone number should contain the cell phone number that is in the signature of Marcel.
 
@@ -396,7 +407,7 @@ Finally, you make a change to the `Program.cs` file and add the following to act
 
 ``` C#
 builder.Services.AddSmartComponents()
-       .WithInferenceBackend<OpenAIInferenceBackend>();
+       .WithInferenceBackend<AzureOpenAIInferenceBackend>();
 ```
 
 Now try this and check if you can get the same results with this implementation. You will see that it is not so advanced to also get you the room and food package, since it does not know how to get to that data.
