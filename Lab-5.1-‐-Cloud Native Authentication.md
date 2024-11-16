@@ -41,10 +41,12 @@ These are the user accounts you use for testing the integration. Sign in with th
 
 | User name | Password | Roles |
 | - | - | - |
-| `hms_owner@xebiacommunityeventsoutlook.onmicrosoft.com` | `HMSOwner!@#` | `Role.Owner`, `Role.Manager` |
-| `hms_manager@xebiacommunityeventsoutlook.onmicrosoft.com` | `HMSManager!@#` | `Role.Manager` |
+| `hms_owner@xebiacommunityeventsoutlook.onmicrosoft.com` | `I0wnHotel$` | `Role.Owner`, `Role.Manager` |
+| `hms_manager@xebiacommunityeventsoutlook.onmicrosoft.com` | `Manager4Life?` | `Role.Manager` |
 
 As you can see, the `hms_owner` user has both the `Role.Owner` and the `Role.Manager` roles, whereas `hms_manager` only has `Role.Manager`. This means that we can give `hms_owner` additional access to certain features.
+
+> ⚠️ When logging in with these user accounts, Entra ID may ask you to setup Multi-Factor Authentication. Since all participants need access to these accounts for the labs, please choose `Ask later`.
 
 ## Steps
 
