@@ -38,7 +38,19 @@ Here you can now pick the solution we just loaded
 
 After the buidl starts, you will get an error message that there is no valid browser installed. This is a known issue when debugging blazor applications.
 
-@@TODO add solution to fix (@roy)
+You can fix this by making a change to the launch.json settings in the blazor project. You can see that here in the screenshot
+
+![fix launch.json](images/launchJson.png)
+Here you set the property launchBrowser to `false`
+
+Now try again and brows manualy to the application. You will see the popup now show that there is a localhost port exposed that you can browse to.
+
+![localhostPort](images/localHostPort.png)
+
+click the Open in Browser button and you will see the application running
+
+![hms hello world](images/helloWorld.png)
+
 
 ### 🧳 Initial migration steps
 Now, we will start the migration. In this first iteration, we will reuse the existing `DataAccess` logic from the Forms application.
