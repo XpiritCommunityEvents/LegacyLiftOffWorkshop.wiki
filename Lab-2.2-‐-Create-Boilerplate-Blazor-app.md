@@ -12,29 +12,32 @@ First, scaffold a new Blazor application. Later in the labs, we want to leverage
 dotnet new blazor -int auto -o code/start/HmsBlazor
 ```
 This command Created a new Blazor project that you can now find in the file explorer in your codespace. 
-![blazor App](images/newblazorapp.png)
+
+<img src=images/newblazorapp.png width=300>
+
 ### Load the application in the solution explorer
 After creating the application, you can now load it into the solution explorer. This is done by selecting the files explorer and at the bottom goto the solution explorer
 
-![Solution Explorer](images/solutionExplorer.png)
+<img src=images/solutionExplorer.png width=300>
 
 Now load the solution that you just created.
 
 ### Debug the application
 In Codespaces you can run and debug the application, the same way as you can do this on your local machine. To start debugging the just created application you go to the debug icon on the left side of the codespace.
 
-![StartDebugger](images/startDebugger.png)
+<img src=images/startDebugger.png width=300>
 
 you now see the following window where you can control the debugging session
-![control debug session](images/controlDebugSession.png)
+<img src=images/controlDebugSession.png width=200>
 
 Now click the `Show all automatic debug configurations` and you will see in the top of the window the option to select a debug session with C#
 Here you select C# and then you 
-![select debug session](images/selectDebugSession.png)
+
+<img src=images/selectDebugSession.png width=200>
 
 Here you can now pick the solution we just loaded
 
-![select Launch project](selectLaunchProject.png)
+<img src=images/selectLaunchProject.png width=200>
 
 After the buidl starts, you will get an error message that there is no valid browser installed. This is a known issue when debugging blazor applications.
 
@@ -45,7 +48,7 @@ Here you set the property launchBrowser to `false`
 
 Now try again and brows manualy to the application. You will see the popup now show that there is a localhost port exposed that you can browse to.
 
-![localhostPort](images/localHostPort.png)
+<img src=images/localHostPort.png width=300>
 
 click the Open in Browser button and you will see the application running
 
