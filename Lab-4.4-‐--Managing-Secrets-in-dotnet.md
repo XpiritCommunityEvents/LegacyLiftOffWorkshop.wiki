@@ -53,11 +53,10 @@ In your application's code you can simply use the data that is available for the
 ``` c#
    public DataAccess(IConfiguration configuration)
    {
-       string connectionstring = configuration.GetSection("ConnectionStrings").GetValue<string>("DefaultConnection");
-
-       this.Sqlcon = new SqlConnection(connectionstring);
+       string connectionString = configuration.GetConnectionString("DefaultConnection");
+       this.Sqlcon = new SqlConnection(connectionString);
        this.Sqlcon.Open();
    }
 ```
 
-The values you entered from OpenAI are used in subsequent labs and can be retrieved the same way as the connection string.
+The values you entered from OpenAI are used in subsequent labs and can be retrieved the same way as the connection string, using `IConfiguration`.
