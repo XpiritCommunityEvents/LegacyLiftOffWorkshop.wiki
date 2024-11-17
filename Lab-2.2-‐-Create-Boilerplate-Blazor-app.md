@@ -28,6 +28,7 @@ In Codespaces you can run and debug the application, the same way as you can do 
 <img src=images/startDebugger.png width=300>
 
 you now see the following window where you can control the debugging session
+
 <img src=images/controlDebugSession.png width=200>
 
 Now click the `Show all automatic debug configurations` and you will see in the top of the window the option to select a debug session with C#
