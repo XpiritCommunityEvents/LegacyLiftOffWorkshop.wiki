@@ -11,10 +11,37 @@ First, scaffold a new Blazor application. Later in the labs, we want to leverage
 ```bash
 dotnet new blazor -int auto -o code/start/HmsBlazor
 ```
+This command Created a new Blazor project that you can now find in the file explorer in your codespace. 
+![blazor App](images/newblazorapp.png)
+### Load the application in the solution explorer
+After creating the application, you can now load it into the solution explorer. This is done by selecting the files explorer and at the bottom goto the solution explorer
 
-Now, we will start the migration. In this first iteration, we will reuse the existing `DataAccess` logic from the Forms application.
+![Solution Explorer](images/solutionExplorer.png)
+
+Now load the solution that you just created.
+
+### Debug the application
+In Codespaces you can run and debug the application, the same way as you can do this on your local machine. To start debugging the just created application you go to the debug icon on the left side of the codespace.
+
+![StartDebugger](images/startDebugger.png)
+
+you now see the following window where you can control the debugging session
+![control debug session](images/controlDebugSession.png)
+
+Now click the `Show all automatic debug configurations` and you will see in the top of the window the option to select a debug session with C#
+Here you select C# and then you 
+![select debug session](images/selectDebugSession.png)
+
+Here you can now pick the solution we just loaded
+
+![select Launch project](selectLaunchProject.png)
+
+After the buidl starts, you will get an error message that there is no valid browser installed. This is a known issue when debugging blazor applications.
+
+@@TODO add solution to fix (@roy)
 
 ### 🧳 Initial migration steps
+Now, we will start the migration. In this first iteration, we will reuse the existing `DataAccess` logic from the Forms application.
 
 - Copy the `DataAccess.cs` file from the `code/start/legacy/Project_HMS/Project_HMS` folder into your new Blazor app (in `code/start/HmsBlazor/HmsBlazor`). If you like, you can change the namespace the class is in, or leave it as is. For this lab, we assume that the fully qualified class name will remain `Project_HMS.DataAccess`.
 - For interacting with SQL Server, the old code uses the `System.Data.SqlClient` library. This has been replaced by Microsoft by a more modern implementation called `Microsoft.Data.SqlClient` which comes as a Nuget package. We need to install it:

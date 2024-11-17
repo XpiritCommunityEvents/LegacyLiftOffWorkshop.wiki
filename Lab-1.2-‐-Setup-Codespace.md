@@ -109,7 +109,6 @@ So, after creating your Codespace, you are completely ready to go.
 Keep the tab with your Codespace open for the remainder of the day. In case you accidentally close it, you can always go back to it on the `Code` tab of your repo, via the green `Code` button:
 
 ![Open running Codespace](./images/open_running_codespace.png)
-
 ## Wrap-up
 
 Imagine a new developer joining the team and hitting the ground running with a Codespace like this, because there is no [yak shaving](https://en.wiktionary.org/wiki/yak_shaving) involved getting to the first commit 🚀
