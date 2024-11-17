@@ -17,7 +17,11 @@ If you want your page to render in the browser, you have to set its `@rendermode
 
 Your page will now be rendered in the browser.
 
-When you test your app and navigate to the `/addroom` page, you will notice an error. In the browser's error console (press `F12` in your browser to reveal the Developer Tools), you will find an error that says:
+#### Move Entities to Client project
+
+You will now find that the `AddRoom.razor` page causes compilation errors. That is because the `Room` entity is not known client side. The easiest way to solve that is to move the `Entities` folder from the `HmsBlazor` (server side) project to the `HmsBlazor.Client` project. Now, these classes will be available both client and server side.
+
+Now, when you test your app and navigate to the `/addroom` page, you will notice an error. In the browser's error console (press `F12` in your browser to reveal the Developer Tools), you will find an error that says:
 
 ```txt
 Cannot provide a value for property 'Http' on type 'HmsBlazor.Client.Pages.AddRoom'. There is no registered service of type 'System.Net.Http.HttpClient'
@@ -57,19 +61,33 @@ Note that even though the code looks very similar, not all services or types are
 
 Since we added authentication and authorization to our Blazor app using EntraID, we can now also secure our WebAPI.
 
-- In the `RoomController` in the `HmsBlazor` server project, add an `[Authorize(Roles="Role.Owner")]` attribute above the class definition:
+- In the `RoomController` in the `HmsBlazor` server project, add an `[Authorize]` attribute above the class definition:
 
 ```csharp
-
-    [ApiController]
-    [Route("api/[controller]")]
-    [Authorize(Roles="Role.Owner")]
-    public class RoomController : ControllerBase
-    {
-        //...
-    }
+[Route("api/[controller]")]
+[ApiController]
+[Authorize]
+public class RoomController ...
 ```
 
-This will instruct the ASP.NET authorization middleware to only allow authenticated users that have the `Role.Owner` role in their claimset. This means that the `hms_manager` user will not be able to call the API. The API call will be redirected to the `AccessDenied` page.
+For more specific authorization, add an attribute above the `AddRoom`, `UpdateRoom` and `DeleteRoom` methods:
+
+```csharp
+[Authorize(Roles="Role.Owner")]
+```
+
+This will instruct the ASP.NET authorization middleware to only allow authenticated users that have the `Role.Owner` role in their claimset. This means that the `hms_manager` user will not be able to call the APIs to manage rooms. The API call will be redirected to the `AccessDenied` page we created earlier.
 
 Since we have authentication setup in our Blazor application, and the Web API lives on the same URL / base address as the web app, the authentication middleware will send authentication cookies to the server on each request. This way, we have transparent and out-of-the box authentication, and we can identify the user on the server.
+
+### Finalizing authentication
+
+For completeness, add an `[Authorize]` attribute on all API controller classes and move all pages from the server to the client. Make sure to change the `@rendermode` to ``InteractiveWebAssembly`:
+
+~~`@rendermode=InteractiveServer`~~
+
+becomes:
+
+`@rendermode=InteractiveWebAssembly`
+
+Now all pages will work again and will be able to call the API from the client side using authentication.
