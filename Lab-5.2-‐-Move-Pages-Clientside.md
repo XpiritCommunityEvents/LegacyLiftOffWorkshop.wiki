@@ -80,9 +80,24 @@ This will instruct the ASP.NET authorization middleware to only allow authentica
 
 Since we have authentication setup in our Blazor application, and the Web API lives on the same URL / base address as the web app, the authentication middleware will send authentication cookies to the server on each request. This way, we have transparent and out-of-the box authentication, and we can identify the user on the server.
 
-### Finalizing authentication
+### Secure the API further
 
-For completeness, add an `[Authorize]` attribute on all API controller classes and move all pages from the server to the client. Make sure to change the `@rendermode` to ``InteractiveWebAssembly`:
+For completeness, add an `[Authorize]` attribute on all API controller classes. Now, we also have to tweak the `HttpClient` that lives on the server side a bit. In `Program.cs`, find the registration of the `HttpCLient` and replace it with the following:
+
+```csharp
+// enables HttpClientFactory.CreateClient()
+builder.Services.AddHttpClient("HmsApi", 
+    client => client.BaseAddress = new Uri(baseAddress))
+     .AddMicrosoftIdentityAppAuthenticationHandler("HmsApi", entraConfig);
+```
+
+The addition of `.AddMicrosoftIdentityAppAuthenticationHandler("HmsApi", entraConfig)` will inject a `DelegatingHandler` into the `HttpClient` which will make it fetch an access token for the API before executing the request. It uses the values from the `EntraID` config section for authentication. The `ClientSecret` you configured earlier in this lab is important for this!
+
+### Move all pages (except one) client side
+
+Finally, nove all pages from the server to the client project, __EXCEPT__ `Reservation.razor`!
+
+Make sure to change the `@rendermode` to ``InteractiveWebAssembly`:
 
 ~~`@rendermode=InteractiveServer`~~
 
@@ -90,4 +105,6 @@ becomes:
 
 `@rendermode=InteractiveWebAssembly`
 
-Now all pages will work again and will be able to call the API from the client side using authentication.
+Now all pages will work again and will be able to call the API from the client side using authentication. In addition `Reservation.razor` should be able to call the APIs from the server side.
+
+> ⚠️ Do not move `Reservation.razor` to the client project. We have some interesting plans for that in the next lab, which requires code to run on the server.

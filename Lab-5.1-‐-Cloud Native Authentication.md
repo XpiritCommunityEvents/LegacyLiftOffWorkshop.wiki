@@ -65,14 +65,25 @@ In the `appsettings.json` of the `HmsBlazor` project, add the following section:
 
 ```json
   "EntraID": {
+    "TenantId": "96e49a13-05af-4172-8df0-b4b3cf98dd20",
+    "Instance": "https://login.microsoftonline.com",
     "Authority": "https://login.microsoftonline.com/96e49a13-05af-4172-8df0-b4b3cf98dd20",
     "ClientId": "f1d141cf-c7fe-442d-93ec-53a72a416d8a",
+    "Scopes": "f1d141cf-c7fe-442d-93ec-53a72a416d8a/.default",
     "CallbackPath": "/signin-oidc",
     "ValidateAuthority": true
-  }
+  }  
 ```
 
 This configuration lets the authentication middleware know that it has to use our preconfigured EntraID tenant and app registration. The `CallbackPath` is where EntraID will send the browser, passing the token after being authenticated. This _must_ match what is configured in the app registration in EntraID.
+
+You need one more setting, which is the `ClientSecret` of the app registration used for this lab. The `ClientSecret` is required for the server side app to request a token for its API. The client side application will use the user's authentication cookie, but the server must manage its own tokens.
+
+Add the following client secret to the Dotnet User Secrets:
+
+```bash
+dotnet user-secrets set "EntraID:ClientSecret" "Kq38Q~VHCmgukfDJclWeg7rAywlfpDDAOKU3Vbgy"
+```
 
 Now, we need to set up the authentication and authorization middleware, by registering a few services in the `Program.cs` of the `HmsBlazor` project:
 
@@ -81,25 +92,49 @@ Add the following lines just before the line `var app = builder.Build();`:
 ```csharp
 // ...
 
+var entraConfig = builder.Configuration.GetSection("EntraID");
+
 builder.Services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
     .AddMicrosoftIdentityWebApp(builder.Configuration.GetSection("EntraID"));
 
+builder.Services.AddAuthentication()
+    .AddJwtBearer("Bearer", options =>
+    {
+        options.Authority = entraConfig.GetValue<string>("Authority");
+        options.Audience = entraConfig.GetValue<string>("ClientId");
+    });
+
 builder.Services.AddControllersWithViews()
                 .AddMicrosoftIdentityUI();
+
+builder.Services.AddAuthorization(options =>
+{
+     options.DefaultPolicy = new AuthorizationPolicyBuilder()
+        .RequireAuthenticatedUser()
+        .AddAuthenticationSchemes(CookieAuthenticationDefaults.AuthenticationScheme, OpenIdConnectDefaults.AuthenticationScheme, JwtBearerDefaults.AuthenticationScheme)
+        .Build();
+    options.FallbackPolicy = options.DefaultPolicy;
+});
 
 // ...
 
 var app = builder.Build();
 ```
 
-This adds authentication middleware, configured to use the Microsoft Identity framework and configuration that we just added to `appsettings.json`. You will need to add `using` statements to the top of the file to resolve `OpenIdConnectDefaults` and `.AddMicrosoftIdentityWebApp()`:
+This adds authentication middleware, configured to use the Microsoft Identity framework and configuration that we just added to `appsettings.json`.
 
+In addition to the OpenID Connect authentication against Microsoft Entra ID, we also add JWT Bearer authentication. The reason for this is that the server side web pages will use `Bearer` authentication using a token they request for accessing the API. Even though the API runs in the same app, when calling it over HTTP, a `Bearer` token is needed. Adding `JwtBearerDefaults.AuthenticationSchema` to the list of supported schemas will allow the API to validate those `JWT` tokens.
+
+You will need to add `using` statements to the top of the file to resolve all the statements you just added:
 
 ```csharp
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
-using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Identity.Web;
 using Microsoft.Identity.Web.UI;
+using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authentication.Cookies;
 ```
 
 Next, we need to tell the application that it has to use the authorization and authentication middleware. Scroll down a bit in `Program.cs` and add the following lines:
@@ -126,7 +161,7 @@ app.UseAuthorization();
 app.MapRazorComponents<App>()
 ```
 
-And, if you did not do so already in the labs for adding API's, add:
+And, if you did not do so already in the earlier labs for adding API's, add:
 
 ```csharp
 app.MapControllers(); // just before app.Run();
@@ -138,7 +173,7 @@ Now the application is able to perform authentication and you can do authorizati
 
 > 👉🏻 The reason we added `app.UseForwardedHeaders(...)` is because GitHub Codespaces publishes your web app on an external URL: `https://<codespace-name>-7219.app.github.dev/`, which handles the port forwarding to your application running inside the Codespaces container while debugging. To make sure that the authentication reports the correct reply url to Entra ID (not `https://localhost:7219/signin-oidc` but your public Codespaces url), the app needs to listen to `X-Forwarded-*` headers which are sent to your app by the proxy server. See [Configure ASP.NET Core to work with proxy servers and load balancers](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/proxy-load-balancer?view=aspnetcore-8.0#forwarded-headers) for more details.
 
-> 👉🏻 When your Codespace was created, we have automatically added your public URL to the list of reply URLs through some automation. If you're interested, you can review the `/.github/workflows/register-codespace.yml` to see how this was done automatically.
+> 👉🏻 When your Codespace was created, we have automatically added your public URL to the list of reply URLs in our app registration through some automation. Normally you would do this by hand or using Infrastructure as Code in Azure, but since the names/urls of all Codespaces are randomly generated, we automated this. If you're interested, you can review the `/.github/workflows/register-codespace.yml` to see how this was done automatically.
 
 #### Handling Authentication UI
 
@@ -208,27 +243,7 @@ Add a page to the `HmsBlazor.Client` project (under `Pages`) named `AccessDenied
 </p>
 ```
 
-### Enforce authentication and authorization
-
-When we want to enforce that an authenticated user accesses the application, we can do two things:
-
-1. Setup a gobal rule to enforce authentication
-2. Authorize on a per-page basis
-
-#### 1. Setup a gobal rule to enforce authentication
-
-If you want to force the user to sign in first before they hit the first page of your web application, you can add the following lines to `Program.cs`, just after registering the authentication middleware:
-
-```csharp
-builder.Services.AddAuthorization(options =>
-{
-    options.FallbackPolicy = options.DefaultPolicy;
-});
-```
-
-This will trigger the authorization pipeline once the user tries to access your app.
-
-#### 2. Authorize on a per-page basis
+#### Authorize on a per-page basis
 
 If parts of your app are public, and certain pages not, you can use attributes on those restricted pages. This way, the user will only be asked to sign in when they try to open those pages. Let's use this model.
 
@@ -268,6 +283,6 @@ Now that we have setup a modern authentication and authorization method, you can
 
 Remove `Login.razor`
 
-In addition, you would also cleanup the code paths that have to deal with authentication and the `Login` table from the database.
-
 You can also remove the old `Logout` button from the `Home.razor` (Manager Dashboard) because we now have this nicely embedded in the header.
+
+Finally, you would also cleanup the code paths that have to deal with authentication and the `Login` table from the database, but that is not part of this lab since we are working with an ephemeral database in a Docker container.
