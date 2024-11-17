@@ -3,7 +3,9 @@
 Microsoft has released a package called [Smart Components](https://www.nuget.org/packages/SmartComponents.AspNetCore) that enables us to use AI in our application with only a few additions. This is specifically for ASP.NET core and Blazor applications and it is rather simple to use.
 
 ## Adding Smart components to the Solution
-To use Smart Components, you start with adding two packages to the `Client` project.
+Smart components only work with serverside rendering. Hence we need to move one of the pages that we moved to the clo=ient, back to the server project. This is the page `Reservation.razor`. After draging and dropping the page back to the server project, ensure the rendermode in the top of the page is changed to `InteractiveServer`
+
+To use Smart Components, you start with adding two packages to the `server` project.
 
 ```xml
  <PackageReference Include="SmartComponents.AspNetCore" Version="0.1.0-preview10148" />
@@ -23,20 +25,53 @@ We do this for the fields that are extrractable from an email conversation.
 Here are the anotations for the fields:
 
 ``` html
-  <input @bind="dtpCheckIn" data-smartpaste-description="A date in the format of YYYY-MM-dd if you can't find the year assume current year 2024" />
-  <label>Check Out:</label>
-  <input @bind="dtpCheckOut" data-smartpaste-description="A date in the format of YYYY-MM-dd if you can't find the year assume current year 2024" />
-  <label>Days:</label>
-  <input @bind="txtDay" data-smartpaste-description= "Number of days of the stay"/>
-  <label>Food Id:</label>
-  <input @bind="txtFId" data-smartpaste-description="Id of the food package. 0 if this can not be determined" />
-  <label>Customer Name:</label>
-  <input @bind="txtCName" data-smartpaste-description="Customer name"/>
-  <label>Address:</label>
-  <input @bind="txtAdd" data-smartpaste-description="Customer adress" />
-  <label>Phone:</label>
-  <input @bind="txtPhone" data-smartpaste-description="Customer phone number" />
+     <div class="form-group">
+        <label>Check In:</label>
+        <input @bind="dtpCheckIn" class="form-control" data-smartpaste-description="A date in the format of YYYY-MM-dd if you can't find the year assume current year 2024" />
+    </div>
+    <div class="form-group">
+        <label>Check Out:</label>
+        <input @bind="dtpCheckOut" class="form-control" data-smartpaste-description="A date in the format of YYYY-MM-dd if you can't find the year assume current year 2024" />
+    </div>
+    <div class="form-group">
+        <label>Days:</label>
+        <input @bind="txtDay" class="form-control" data-smartpaste-description="Number of days of the stay" />
+    </div>
+    <div class="form-group">
+        <label>Food Id:</label>
+        <input @bind="txtFId" class="form-control" data-smartpaste-description="Id of the food package. 0 if this can not be determined" />
+    </div>
+    <div class="form-group">
+        <label>Service Id:</label>
+        <input @bind="txtSId" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Customer Name:</label>
+        <input @bind="txtCName" class="form-control" data-smartpaste-description="Customer name" />
+    </div>
+    <div class="form-group">
+        <label>Address:</label>
+        <input @bind="txtAdd" class="form-control" data-smartpaste-description="Customer adress" />
+    </div>
+    <div class="form-group">
+        <label>Phone:</label>
+        <input @bind="txtPhone" class="form-control" data-smartpaste-description="Customer phone number" />
+    </div>
+    <div class="form-group">
+        <label>NID:</label>
+        <input @bind="txtNID" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Total:</label>
+        <input @bind="txtTotal" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Advance:</label>
+        <input @bind="txtAdv" class="form-control" data-smartpaste-description="Amount paid in advance" />
+    </div>
   ```
+Smart Components only work when they are placed inside a form. We don't have this form tag yet in our page, so we add this tag before the start of the button section and after the input fields.
+This is done by placing the `<form>` and `</form>` tags.
 
 We also need to add the configuration to our Azure open AI services. For this we need to add the following to the appsettings.json file.
 
@@ -48,12 +83,19 @@ We also need to add the configuration to our Azure open AI services. For this we
 }
 ```
 > note this is best done using the command line options we used in lab 4.4 Managing Secrets in .NET. This way you keep your key and API endpoint private and will it be added to a local file you have in stead of this app settings file.
+This is done using the commandline:
+``` console
+dotnet user-secrets set "SmartComponents:ApiKey" "<api key from playground>"
+dotnet user-secrets set "SmartComponents:DeploymentName" "gpt-4o"
+dotnet user-secrets set "SmartComponents:Endpoint" "<end pooint from playground>"
+
+```
 
 Finally, you make a change to the `Program.cs` file and add the following to activate the smart components AI backend:
 
 ``` C#
 builder.Services.AddSmartComponents()
-       .WithInferenceBackend<AzureOpenAIInferenceBackend>();
+       .WithInferenceBackend<OpenAIInferenceBackend>();
 ```
 
 ## Test using an email thread
@@ -131,5 +173,7 @@ Sent from Nine
 ```
 
 When you paste this email thread with the smart paste option, you should see it is able to fill the fields correctly and find the correct data from the email conversation.
+
+![smart paste resultss](images/SmartPasteResult.png)
 
 Unfortunately it can not yet find the correct data of an available room and matching foodpackage. For this we need to use some form of Retrievement Augmented Generation (RAG). This is what we can do using Semantic Kernel and is what you will learn in the next Lab.
