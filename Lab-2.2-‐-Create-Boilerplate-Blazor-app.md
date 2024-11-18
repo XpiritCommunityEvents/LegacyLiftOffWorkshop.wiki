@@ -32,7 +32,8 @@ you now see the following window where you can control the debugging session
 <img src=images/controlDebugSession.png width=200>
 
 Now click the `Show all automatic debug configurations` and you will see in the top of the window the option to select a debug session with C#
-Here you select C# and then you 
+
+Here you select C#:
 
 <img src=images/selectDebugSession.png width=200>
 
@@ -40,23 +41,23 @@ Here you can now pick the solution we just loaded
 
 <img src=images/selectLaunchProject.png width=200>
 
-After the buidl starts, you will get an error message that there is no valid browser installed. This is a known issue when debugging blazor applications.
-
-You can fix this by making a change to the launch.json settings in the blazor project. You can see that here in the screenshot
+> ⚠️ After the build starts, you will get an error message that there is no valid browser installed. This is a known issue when debugging blazor applications.
+You can fix this by making a change to the `launchSettings.json` settings in the blazor project. You can see that here in the screenshot
 
 ![fix launch.json](images/launchJson.png)
-Here you set the property launchBrowser to `false`
 
-Now try again and brows manualy to the application. You will see the popup now show that there is a localhost port exposed that you can browse to.
+Here you set the property `launchBrowser` to `false`
+
+Now try again and browse manually to the application. You will see the popup now show that there is a localhost port which is forwarded from the external URL of your Codespace. You can now browse to that URL:
 
 <img src=images/localHostPort.png width=300>
 
-click the Open in Browser button and you will see the application running
+Click the `Open in Browser` button and you will see the application running
 
 ![hms hello world](images/helloWorld.png)
 
-
 ### 🧳 Initial migration steps
+
 Now, we will start the migration. In this first iteration, we will reuse the existing `DataAccess` logic from the Forms application.
 
 - Copy the `DataAccess.cs` file from the `code/start/legacy/Project_HMS/Project_HMS` folder into your new Blazor app (in `code/start/HmsBlazor/HmsBlazor`). If you like, you can change the namespace the class is in, or leave it as is. For this lab, we assume that the fully qualified class name will remain `Project_HMS.DataAccess`.

@@ -21,9 +21,10 @@ In this repository and Wiki, you will find everything you need to participate in
 - [[Lab 4.1 ‐ Enabling and using Dependabot on your repository|Lab 4.1 ‐ Enabling and using Dependabot on your repository]]
 - [[Lab 4.2 ‐ Enabling Code Scanning|Lab 4.2 ‐ Enabling Code Scanning]]
 - [[Lab 4.3 ‐ Enable Secret Scanning|Lab 4.3 ‐ Enable Secret Scanning]]
-- [[Lab 4.4 ‐ Managing Secrets in dotnet|Lab 4.4   Managing Secrets in dotnet]]
+- [[Lab 4.4 ‐  Managing Secrets in dotnet|Lab 4.4 ‐  Managing Secrets in dotnet]]
 - [[Lab 5.1 ‐ Cloud Native Authentication|Lab 5.1 ‐ Cloud Native Authentication]]
 - [[Lab 5.2 ‐ Move Pages Clientside|Lab 5.2 ‐ Move Pages Clientside]]
-- [[Lab 6.1 ‐ Adding AI|Lab 6.1 ‐ Adding AI]]
+- [[Lab 6.1   Adding AI Smart Components|Lab 6.1   Adding AI Smart Components]]
+- [[Lab 6.2 ‐ Adding AI Semantic Kernel|Lab 6.2 ‐ Adding AI Semantic Kernel]]
 
 Feel free to explore the labs in the order that best suits your needs, and don't hesitate to reach out to our instructors with any questions or concerns. We hope you enjoy this workshop and gain valuable skills to streamline your code-to-cloud journey. Let's get started!

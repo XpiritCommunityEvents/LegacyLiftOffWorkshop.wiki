@@ -43,7 +43,7 @@ To define an app secret consisting of a key and its value you can use the comman
 dotnet user-secrets set "OpenAI:EndPoint" "<Endpoint copied from playground>"
 dotnet user-secrets set "OpenAI:ApiKey" "<your API Key>"
 dotnet user-secrets set "OpenAI:Model" "gpt4-o"
-dotnet user-secrets set "ConnectionStrings:DefaultConnection" "connectionstring from the data access class"
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" 'connectionstring from the data access class'
 ```
 
 ### Access the secret from code
