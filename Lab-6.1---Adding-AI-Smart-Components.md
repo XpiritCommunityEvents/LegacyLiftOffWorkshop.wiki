@@ -109,7 +109,7 @@ Subject: Re: I like to make a reservation
 
 Sufia, 
 Absolutely, my wife is vegetarian, I am good with anything.
-One note, I am quite tall so it would be great if you can accomodate us a room with a larger bed.
+One note, I am quite tall so it would be great if you can accommodate us a room with a larger bed.
 
 We land at Heathrow around noon and will travel to the hotel. If the rooms are not ready, we will drop our bags and check in later. Of course it would be awesome if at least one room would be available so we can freshen up.
 
@@ -140,6 +140,8 @@ Below, I have provided some information about our hotel, which I hope you will f
 •	Checkout time is at 11:00 am
 •	Early check in is subject to availability on the day of arrival however we always try our very best to accommodate an earlier check if possible. We do recommend if you would like to confirm an early check in is to pre book from the night before if we have availability.
 •	To arrange a transfer, please advise us 72 hours in advance and my colleagues from the reception team will be more than happy to assist with these arrangements for you. They will require your complete flight details so they can quote the appropriate costs to you.
+
+Your deposit of 500 Euro is received, so we will subtract this from the final bill on check out.
  
 Please do let us know if there is anything else we can further assist prior to your arrival.
  
@@ -165,6 +167,8 @@ Next week Saturday we are traveling to London and we would like to stay at your 
 The plan is that we stay for two days. 
 
 We land at Heathrow around noon and will travel to the hotel. If the rooms are not ready we will drop our bags and check in later. Of course it would be awesome if at least one room would be available so we can freshen up.
+
+b.t.w. Can you let me know if our deposit was received as a down payment for the room?
 
 Thanks 
 Marcel 
